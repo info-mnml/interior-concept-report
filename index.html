@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>無機質・スペーシーな内装 — 世界観整理レポート</title>
+  <style>
+    :root {
+      --bg: #111113;
+      --surface: #18181b;
+      --surface2: #1f1f24;
+      --border: #2a2a30;
+      --text-primary: #e8e8ec;
+      --text-secondary: #9090a0;
+      --accent: #c8c8d8;
+      --silver: #a0a8b8;
+      --tag-bg: #23232a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Helvetica Neue', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    header {
+      padding: 60px 24px 40px;
+      border-bottom: 1px solid var(--border);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--silver);
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-size: clamp(22px, 5vw, 32px);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+    header p {
+      margin-top: 16px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 520px;
+    }
+
+    /* ── KEYWORD TAGS ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--silver);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 5px 12px;
+      border-radius: 2px;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── SECTION ── */
+    section {
+      padding: 48px 0 0;
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+    }
+    section:first-of-type { border-top: none; margin-top: 40px; }
+
+    .section-num {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--silver);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(17px, 4vw, 22px);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+    strong { color: var(--accent); font-weight: 500; }
+
+    /* ── CONCEPT PILLARS ── */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px 18px;
+      border-radius: 4px;
+    }
+    .pillar-en {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--silver);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .pillar-ja {
+      font-size: 14px;
+      color: var(--text-primary);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .pillar p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* ── ARCHITECT CARDS ── */
+    .architect-grid {
+      display: grid;
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .arch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+    }
+    @media (max-width: 480px) {
+      .arch-card { grid-template-columns: 1fr; }
+    }
+    .arch-img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(30%);
+    }
+    @media (max-width: 480px) {
+      .arch-img { width: 100%; height: 180px; }
+    }
+    .arch-info {
+      padding: 16px 18px;
+    }
+    .arch-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .arch-sub {
+      font-size: 11px;
+      color: var(--silver);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .arch-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin: 0;
+    }
+    .arch-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .arch-tag {
+      font-size: 10px;
+      color: var(--silver);
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    /* ── IMAGE GALLERY ── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 24px 0;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      background: var(--surface2);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%);
+      transition: filter 0.3s;
+    }
+    .gallery-item:hover img { filter: grayscale(0%); }
+    .gallery-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.75));
+      color: #ccc;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      padding: 20px 10px 8px;
+    }
+    .gallery-item.wide {
+      grid-column: span 2;
+    }
+    .gallery-item.wide img { height: 220px; }
+
+    /* ── MATERIAL TABLE ── */
+    .material-grid {
+      display: grid;
+      gap: 10px;
+      margin: 24px 0;
+    }
+    .mat-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 400px) {
+      .mat-row { grid-template-columns: 1fr; }
+    }
+    .mat-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--silver);
+      padding-top: 2px;
+    }
+    .mat-content strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .mat-content p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* ── LIGHTING ── */
+    .light-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin: 24px 0;
+    }
+    .light-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 18px 16px;
+    }
+    .light-icon {
+      width: 28px;
+      height: 2px;
+      background: var(--silver);
+      margin-bottom: 14px;
+    }
+    .light-title {
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .light-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .light-brand {
+      margin-top: 10px;
+      font-size: 10px;
+      color: var(--silver);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── FURNITURE ── */
+    .furniture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin: 24px 0;
+    }
+    .furn-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 18px 16px;
+    }
+    .furn-type {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--silver);
+      margin-bottom: 8px;
+    }
+    .furn-title {
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .furn-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 10px;
+    }
+    .furn-brands {
+      font-size: 11px;
+      color: var(--silver);
+    }
+
+    /* ── COLOR PALETTE ── */
+    .palette {
+      display: flex;
+      gap: 8px;
+      margin: 24px 0;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      flex: 1;
+      min-width: 80px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .swatch-color {
+      height: 60px;
+    }
+    .swatch-info {
+      background: var(--surface);
+      padding: 8px 10px;
+    }
+    .swatch-name {
+      font-size: 11px;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .swatch-hex {
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-family: monospace;
+    }
+
+    /* ── DETAIL TIPS ── */
+    .tips {
+      margin: 24px 0;
+      display: grid;
+      gap: 8px;
+    }
+    .tip {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 16px;
+    }
+    .tip-num {
+      font-size: 11px;
+      color: var(--silver);
+      font-family: monospace;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .tip-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .tip-text strong { color: var(--accent); }
+
+    /* ── NEXT STEPS ── */
+    .next-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 24px 20px;
+      margin-top: 24px;
+    }
+    .next-box p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+    .next-box p:last-child { margin-bottom: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="label">Interior Concept Direction</div>
+  <h1>無機質・スペーシーな内装<br>世界観整理レポート</h1>
+  <p>建築・空間デザイン寄りのミニマリズムを軸に、グレー基調・未来感・浮遊感を持ちながら、住める温度感を残した空間の方向性を整理します。</p>
+  <div class="tags">
+    <span class="tag">グレー基調</span>
+    <span class="tag">コンクリート / 金属 / ガラス</span>
+    <span class="tag">未来感 / 浮遊感</span>
+    <span class="tag">ギャラリー的余白</span>
+    <span class="tag">Space Age</span>
+    <span class="tag">静かな高級感</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- 01 CONCEPT -->
+  <section>
+    <div class="section-num">01 — Concept</div>
+    <h2>「住める未来」の構築</h2>
+    <p>目指すべき空間は、「無機質」と「居住性」の緊張関係の中に成立します。単なる表層的なミニマリズムではなく、構造や素材そのものが持つ美しさを引き出す、建築的なアプローチが求められます。</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-en">Material Purity</div>
+        <div class="pillar-ja">素材の純粋性</div>
+        <p>コンクリート・金属・ガラスを高い精度で仕上げることで生まれる静謐さ。</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-en">Sculpting with Light</div>
+        <div class="pillar-ja">光の彫刻</div>
+        <p>直接照明を極力排除し、建築化照明で空間全体に浮遊感を持たせる。</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-en">Spatial Void</div>
+        <div class="pillar-ja">余白の美学</div>
+        <p>ギャラリーのように、置かれた家具やアートが引き立つ圧倒的な余白。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 ARCHITECTS -->
+  <section>
+    <div class="section-num">02 — Reference Architects</div>
+    <h2>参考となる建築家・デザイナー</h2>
+    <p>この方向性を具現化している4名の建築家・デザイナーの世界観が、最も参考になります。</p>
+
+    <div class="architect-grid">
+
+      <div class="arch-card">
+        <img class="arch-img" src="images/john_pawson_1.jpg" alt="John Pawson">
+        <div class="arch-info">
+          <div class="arch-name">John Pawson</div>
+          <div class="arch-sub">British Architect</div>
+          <p class="arch-desc">究極のミニマリズム。白とグレーを基調とし、空間のプロポーションと光の入り方を極限まで計算し尽くすスタイル。徹底的なノイズレス空間とシームレスな納まりが特徴。</p>
+          <div class="arch-tags">
+            <span class="arch-tag">白 / ライトグレー</span>
+            <span class="arch-tag">光と影</span>
+            <span class="arch-tag">シームレス</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <img class="arch-img" src="images/van_duysen_antwerp.jpg" alt="Vincent Van Duysen">
+        <div class="arch-info">
+          <div class="arch-name">Vincent Van Duysen</div>
+          <div class="arch-sub">Belgian Architect / Designer</div>
+          <p class="arch-desc">グレー基調のコンクリートや石材を用いつつ、ラグジュアリーすぎない「静かなる力強さ」を持つ空間。住みやすさを残す絶妙な温度感と重厚感が、今回の方向性に最も近い。</p>
+          <div class="arch-tags">
+            <span class="arch-tag">グレーコンクリート</span>
+            <span class="arch-tag">住める温度感</span>
+            <span class="arch-tag">重厚感</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <img class="arch-img" src="images/tadao_ando_1.jpg" alt="Tadao Ando">
+        <div class="arch-info">
+          <div class="arch-name">安藤忠雄</div>
+          <div class="arch-sub">Japanese Architect</div>
+          <p class="arch-desc">打ち放しコンクリートと光の対比。冷たい素材の中に精神性や静寂を感じさせる空間構成。光と影の強いコントラストと、コンクリートの美しさを引き出す手法が参考になる。</p>
+          <div class="arch-tags">
+            <span class="arch-tag">打ち放しコンクリート</span>
+            <span class="arch-tag">光と影</span>
+            <span class="arch-tag">精神性</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <img class="arch-img" src="images/john_pawson_barbican.jpg" alt="Claudio Silvestrin">
+        <div class="arch-info">
+          <div class="arch-name">Claudio Silvestrin</div>
+          <div class="arch-sub">Italian Architect</div>
+          <p class="arch-desc">石材やコンクリートを用いた、モニュメンタルでありながら極めてミニマルな空間。ギャラリーのような圧倒的な余白と、彫刻的な要素の配置が特徴。</p>
+          <div class="arch-tags">
+            <span class="arch-tag">石材</span>
+            <span class="arch-tag">余白</span>
+            <span class="arch-tag">モニュメンタル</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 REFERENCE IMAGES -->
+  <section>
+    <div class="section-num">03 — Reference Images</div>
+    <h2>参考画像</h2>
+    <p>コンクリートの質感、光の入り方、家具のフォルムなど、イメージに近い要素を確認してください。</p>
+
+    <div class="gallery">
+      <div class="gallery-item wide">
+        <img src="images/van_duysen_c_penthouse.jpg" alt="Van Duysen C Penthouse">
+        <div class="gallery-caption">Vincent Van Duysen — C Penthouse, Antwerp</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/tadao_ando_koshino.jpg" alt="Koshino House">
+        <div class="gallery-caption">安藤忠雄 — 小篠邸</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/van_duysen_penthouse.jpg" alt="Van Duysen Penthouse">
+        <div class="gallery-caption">Vincent Van Duysen — Penthouse</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/concrete_floor_living.jpg" alt="Concrete Floor Living Room">
+        <div class="gallery-caption">コンクリート床 — リビング事例</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/microcement_floor.jpg" alt="Microcement Floor">
+        <div class="gallery-caption">マイクロセメント床</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/indirect_lighting.jpg" alt="Indirect Lighting">
+        <div class="gallery-caption">建築化照明（間接照明）</div>
+      </div>
+      <div class="gallery-item wide">
+        <img src="images/bb_italia_sofa.jpg" alt="B&B Italia Sofa">
+        <div class="gallery-caption">B&B Italia — グレーソファ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 MATERIALS -->
+  <section>
+    <div class="section-num">04 — Material Palette</div>
+    <h2>素材と色彩の提案</h2>
+    <p>「Apple StoreやSpace Age系の空気感」を出しつつ、住宅としての落ち着きを保つための素材構成です。</p>
+
+    <div class="material-grid">
+      <div class="mat-row">
+        <div class="mat-label">床材</div>
+        <div class="mat-content">
+          <strong>マイクロセメント / ポリッシュド・コンクリート</strong>
+          <p>目地のないシームレスな床は、空間を広く見せ、未来的な浮遊感を強調します。モルタルよりもひび割れしにくく、マットな質感が静かな高級感を生みます。</p>
+        </div>
+      </div>
+      <div class="mat-row">
+        <div class="mat-label">壁面</div>
+        <div class="mat-content">
+          <strong>ライトグレー塗装 / 微細テクスチャ左官仕上げ</strong>
+          <p>真っ白ではなく、ほんのりグレーがかった色味にすることで、冷たすぎない「住める温度感」を担保します。漆喰系の左官仕上げは、光を柔らかく拡散させます。</p>
+        </div>
+      </div>
+      <div class="mat-row">
+        <div class="mat-label">アクセント</div>
+        <div class="mat-content">
+          <strong>ヘアライン仕上げステンレス / フロストガラス</strong>
+          <p>キッチン天板や建具のフレームにシルバー（金属）を取り入れることで、Space Age的なシャープな未来感を演出します。フロストガラスは光を透過しつつ、プライバシーを確保します。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="palette">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#2a2a2d;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">チャコールグレー</div>
+          <div class="swatch-hex">#2a2a2d</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#6b6b72;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">ミッドグレー</div>
+          <div class="swatch-hex">#6b6b72</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#b8b8c0;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">ライトグレー</div>
+          <div class="swatch-hex">#b8b8c0</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#e8e8ec;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">オフホワイト</div>
+          <div class="swatch-hex">#e8e8ec</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#a0a8b0; background: linear-gradient(135deg, #c0c8d0, #808890);"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">シルバー</div>
+          <div class="swatch-hex">Metal</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 LIGHTING -->
+  <section>
+    <div class="section-num">05 — Lighting</div>
+    <h2>照明の方向性</h2>
+    <p>未来感と浮遊感を決定づけるのは「光」の設計です。器具の存在を消し、光そのものが空間を構成するように設計します。</p>
+
+    <div class="light-cards">
+      <div class="light-card">
+        <div class="light-icon"></div>
+        <div class="light-title">建築化照明（コーブ照明）</div>
+        <p class="light-desc">天井や壁の隙間から漏れる間接光を主照明とし、天井面をフラットに保ちます。天井が浮いているような錯覚を生み出します。</p>
+        <div class="light-brand">推奨: Flos / Vibia</div>
+      </div>
+      <div class="light-card">
+        <div class="light-icon"></div>
+        <div class="light-title">シームレスなライン照明</div>
+        <p class="light-desc">極細のLEDライン照明を壁から天井にかけて走らせることで、スペーシーな印象を強調します。</p>
+        <div class="light-brand">推奨: Flos "The Glowing Track"</div>
+      </div>
+      <div class="light-card">
+        <div class="light-icon"></div>
+        <div class="light-title">グレアレスダウンライト</div>
+        <p class="light-desc">必要な箇所のみ、枠（トリム）のないグレアレスタイプを配置し、器具の存在感を徹底的に消します。</p>
+        <div class="light-brand">推奨: Flos / iGuzzini</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 FURNITURE -->
+  <section>
+    <div class="section-num">06 — Furniture</div>
+    <h2>家具の方向性</h2>
+    <p>ギャラリーのような空間に置く家具は、それ自体が彫刻作品（オブジェ）のように見えるものが適しています。</p>
+
+    <div class="furniture-grid">
+      <div class="furn-card">
+        <div class="furn-type">Sofa</div>
+        <div class="furn-title">低重心・直線的ソファ</div>
+        <p class="furn-desc">グレー〜チャコールグレーで統一。座面が低く、水平ラインを強調するデザインが空間の重心を下げ、安定感を生みます。</p>
+        <div class="furn-brands">B&B Italia / Cassina / Living Divani</div>
+      </div>
+      <div class="furn-card">
+        <div class="furn-type">Table / Chair</div>
+        <div class="furn-title">抜け感のある金属・ガラス</div>
+        <p class="furn-desc">金属脚やガラス天板を用いた、抜け感のあるデザイン。重くなりすぎず、無機質な空間に調和します。</p>
+        <div class="furn-brands">Knoll / Fritz Hansen / Karakter</div>
+      </div>
+      <div class="furn-card">
+        <div class="furn-type">Storage</div>
+        <div class="furn-title">壁と一体化した収納</div>
+        <p class="furn-desc">独立した家具としての収納を置かず、壁面と同色・同素材で一体化させることで、生活感を完全に排除します。</p>
+        <div class="furn-brands">造作 / Bulthaup（キッチン）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 DETAIL TIPS -->
+  <section>
+    <div class="section-num">07 — Detail Tips</div>
+    <h2>ノイズを消すディテール</h2>
+    <p>「何を置くか」よりも「何を隠すか」が、ギャラリーのような空気感を作り出します。</p>
+
+    <div class="tips">
+      <div class="tip">
+        <div class="tip-num">01</div>
+        <div class="tip-text"><strong>巾木（幅木）をなくす</strong> — 床と壁の境界を消すことで、空間がより広く、シームレスに見えます。</div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">02</div>
+        <div class="tip-text"><strong>ハイドア（天井高の建具）</strong> — 扉を天井まで伸ばし、枠をなくすことで、壁と扉の境界が消えます。</div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">03</div>
+        <div class="tip-text"><strong>コンセント・スイッチの隠蔽</strong> — 壁面と同色のプレートを使用するか、家具裏・フロアコンセントに逃がします。</div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">04</div>
+        <div class="tip-text"><strong>カーテンは天井から床まで</strong> — レールを天井に埋め込み、生地を天井から床まで垂らすことで、窓の存在感を消します。</div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">05</div>
+        <div class="tip-text"><strong>家電・配線の完全隠蔽</strong> — テレビはウォールマウントで壁と一体化、配線は壁内に通します。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 NEXT STEPS -->
+  <section>
+    <div class="section-num">08 — Next Steps</div>
+    <h2>次のステップ</h2>
+    <div class="next-box">
+      <p>このレポートをご覧いただき、どの要素がイメージに近いか、または「ここは違う」という点があれば、ぜひ教えてください。</p>
+      <p>例えば「コンクリートの質感は好きだが、もう少し温かみを足したい」「照明はもっとドラマチックにしたい」「家具はもう少し有機的なフォルムが好き」など、どんな感想でも構いません。</p>
+      <p>そこからさらに具体的なプラン（間取りへの落とし込み、具体的な製品選定、カラーサンプルの提案など）へと解像度を上げていくことが可能です。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Interior Concept Direction — Compiled by Manus AI
+</footer>
+
+</body>
+</html>
